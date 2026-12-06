@@ -19,7 +19,7 @@ The same container image runs on a laptop with Docker and on Azure Container App
 | `requirements.txt` | the packages of the service (no PyTorch) |
 | `Dockerfile` | `python:3.12-slim`, the packages, the code; uvicorn on port 8000 |
 
-## Run on a laptop
+## Run on a PC/laptop
 
 ```
 python -m venv .venv
