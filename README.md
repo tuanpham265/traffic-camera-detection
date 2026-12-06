@@ -15,6 +15,12 @@ across the network, 31 ms of detection on the server, 262 ms per round trip.*
 
 The button Video file sends any video of the computer through the same detector.
 
+![Motorbikes on a flyover in Ho Chi Minh City: 16 people and 8 motorcycles found](docs/images/page_saigon_crowd.jpg)
+
+*Dense motorbike traffic on a flyover in Ho Chi Minh City, filmed from a motorbike: 16 people and 8 motorcycles in
+the frame, 3.5 frames per second across the network, 33 ms of detection on the server, 283 ms per round trip.
+Motorbikes hidden under the riders are often missed.*
+
 <table>
   <tr>
     <td width="33%"><img src="docs/images/page_saigon_motorbikes.jpg" alt="Motorbikes in Ho Chi Minh City"></td>
@@ -145,7 +151,7 @@ python export_onnx.py                  # downloads yolov8n.pt, writes yolov8n.on
   https://commons.wikimedia.org/wiki/File:Kruci%C4%9Do_de_stratoj_Respubliko_kaj_Profsojuznaja_(Tjumeno).webm
 - The screenshots in `docs/images` show frames of videos from Wikimedia Commons, under the licence of each video:
   - `page_demo.jpg`, `azure_page.jpg`, `detector_steps.jpg`: the video of RG72 above (CC BY-SA 4.0)
-  - `page_saigon_motorbikes.jpg`: "Saigon traffic" by Karel Bilek, CC BY-SA 4.0,
+  - `page_saigon_crowd.jpg`, `page_saigon_motorbikes.jpg`: "Saigon traffic" by Karel Bilek, CC BY-SA 4.0,
     https://commons.wikimedia.org/wiki/File:Saigon_traffic-oVbn3HeLDA0.webm
   - `page_motorway_a40.jpg`: "Motorway A40 - on bridge above the traffic" by Kathinka Engels, CC BY 3.0,
     https://commons.wikimedia.org/wiki/File:Motorway_A40_-_on_bridge_above_the_traffic.webm
