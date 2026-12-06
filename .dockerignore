@@ -6,3 +6,4 @@ __pycache__/
 *.md
 *.pt
 export_onnx.py
+docs/

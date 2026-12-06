@@ -6,6 +6,42 @@ class: person, bicycle, car, motorcycle, bus, truck, traffic light. The page dra
 
 The same container image runs on a laptop with Docker and on Azure Container Apps.
 
+![The page with the demo video: boxes on the frame, the count per class, the speed](docs/images/page_demo.jpg)
+
+*The page on Azure Container Apps with the button Demo video: 12 cars and a truck in the frame, 3 frames per second
+across the network, 31 ms of detection on the server, 262 ms per round trip.*
+
+## Other videos
+
+The button Video file sends any video of the computer through the same detector.
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/images/page_saigon_motorbikes.jpg" alt="Motorbikes in Ho Chi Minh City"></td>
+    <td width="33%"><img src="docs/images/page_motorway_a40.jpg" alt="A motorway seen from a bridge"></td>
+    <td width="33%"><img src="docs/images/page_cebu_night.jpg" alt="A street at night"></td>
+  </tr>
+  <tr>
+    <td>Motorbikes in Ho Chi Minh City: the riders are found as person; motorbikes hidden under the riders are often
+    missed.</td>
+    <td>A motorway seen from a bridge, the view of a traffic camera: cars and trucks.</td>
+    <td>A lit street at night in Cebu City: cars and pedestrians.</td>
+  </tr>
+</table>
+
+## How it works
+
+![The page and the server: one frame at a time over the WebSocket](docs/images/page_server_loop.png)
+
+The page draws the newest video frame on a canvas 640 pixels wide, sends the frame as a JPEG over the WebSocket and
+waits for the answer before the next frame, so a slow network lowers the frame rate instead of piling up frames.
+(Numbers of the figure: the server on a laptop CPU.)
+
+![Inside the detector: frame, letterbox, candidate boxes, non-maximum suppression](docs/images/detector_steps.jpg)
+
+The detector scales the frame into the 384 x 640 input of the network with gray bands, keeps the candidate boxes with
+a score above 0.25 for the seven traffic classes, then removes the overlapping boxes of the same class (IoU above 0.7).
+
 ## Files
 
 | File | Role |
@@ -54,6 +90,10 @@ docker stop traffic
 docker rm traffic
 ```
 
+![docker image ls, docker run, docker ps and the health check in a terminal](docs/images/docker_run.png)
+
+The image weighs 0.69 GB (no PyTorch inside); the container answers about 1.4 s after `docker run` on a laptop.
+
 ## Deploy on Azure Container Apps
 
 With the Azure CLI (`az login`, extension `containerapp`) and Docker on the laptop. `<registry>`: a name of 5 to 50
@@ -76,8 +116,12 @@ az containerapp update --name traffic --resource-group traffic-rg --cpu 2 --memo
 az containerapp show --name traffic --resource-group traffic-rg --query properties.configuration.ingress.fqdn
 ```
 
+![The output of az containerapp up: the environment, the log workspace and the app are created](docs/images/azure_containerapp_up.png)
+
 The page then runs at `https://<fqdn>`. With no requests for a few minutes, the app drops to zero replicas; the next
 request waits for a new replica (a cold start of several seconds).
+
+![The page at the public HTTPS address of the container app](docs/images/azure_page.jpg)
 
 Clean-up, when the demo is over (the registry is billed per day):
 
@@ -101,3 +145,11 @@ python export_onnx.py                  # downloads yolov8n.pt, writes yolov8n.on
 - `static/traffic.webm`: "Kruciĝo de stratoj Respubliko kaj Profsojuznaja (Tjumeno).webm" by RG72, Wikimedia Commons,
   CC BY-SA 4.0,
   https://commons.wikimedia.org/wiki/File:Kruci%C4%9Do_de_stratoj_Respubliko_kaj_Profsojuznaja_(Tjumeno).webm
+- The screenshots in `docs/images` show frames of videos from Wikimedia Commons, under the licence of each video:
+  - `page_demo.jpg`, `azure_page.jpg`, `detector_steps.jpg`: the video of RG72 above (CC BY-SA 4.0)
+  - `page_saigon_motorbikes.jpg`: "Saigon traffic" by Karel Bilek, CC BY-SA 4.0,
+    https://commons.wikimedia.org/wiki/File:Saigon_traffic-oVbn3HeLDA0.webm
+  - `page_motorway_a40.jpg`: "Motorway A40 - on bridge above the traffic" by Kathinka Engels, CC BY 3.0,
+    https://commons.wikimedia.org/wiki/File:Motorway_A40_-_on_bridge_above_the_traffic.webm
+  - `page_cebu_night.jpg`: "Traffic situation in Mango Avenue Cebu City" by Lady01v, CC BY-SA 4.0,
+    https://commons.wikimedia.org/wiki/File:Traffic_situation_in_Mango_Avenue_Cebu_City.webm
