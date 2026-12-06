@@ -116,8 +116,6 @@ az containerapp update --name traffic --resource-group traffic-rg --cpu 2 --memo
 az containerapp show --name traffic --resource-group traffic-rg --query properties.configuration.ingress.fqdn
 ```
 
-![The output of az containerapp up: the environment, the log workspace and the app are created](docs/images/azure_containerapp_up.png)
-
 The page then runs at `https://<fqdn>`. With no requests for a few minutes, the app drops to zero replicas; the next
 request waits for a new replica (a cold start of several seconds).
 
