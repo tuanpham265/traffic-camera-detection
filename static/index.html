@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic camera</title>
+<style>
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f3f5f8; color: #1f2933; }
+  header { background: #1f3a5f; color: white; padding: 12px 24px; font-size: 22px; font-weight: 600; }
+  main { display: flex; gap: 20px; padding: 20px 24px; align-items: flex-start; }
+  #view { width: 960px; max-width: 70vw; background: #222; border-radius: 6px; }
+  .panel { background: white; border-radius: 6px; padding: 14px 18px; min-width: 240px;
+           box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); }
+  .panel h2 { font-size: 16px; margin: 4px 0 10px; }
+  .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  button, label.file { font-size: 15px; padding: 7px 14px; border: 1px solid #1f3a5f; border-radius: 4px;
+                       background: white; color: #1f3a5f; cursor: pointer; }
+  input[type=file] { display: none; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { padding: 4px 2px; }
+  td.n { text-align: right; font-weight: 600; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 8px; }
+  #video { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  footer { padding: 0 24px 16px; font-size: 12px; color: #52606d; }
+</style>
+</head>
+<body>
+<header>Traffic camera: object detection in real time</header>
+<main>
+  <canvas id="view" width="960" height="540"></canvas>
+  <div>
+    <div class="panel">
+      <h2>Source</h2>
+      <div class="buttons">
+        <button id="camera">Camera</button>
+        <button id="demo">Demo video</button>
+        <label class="file">Video file<input id="file" type="file" accept="video/*"></label>
+      </div>
+      <div class="buttons"><button id="stop">Stop</button></div>
+    </div>
+    <div class="panel" style="margin-top: 14px">
+      <h2>In the frame</h2>
+      <table id="counts"></table>
+    </div>
+    <div class="panel" style="margin-top: 14px">
+      <h2>Speed</h2>
+      <table>
+        <tr><td>Frames per second</td><td class="n" id="fps">-</td></tr>
+        <tr><td>Detection on the server</td><td class="n" id="server">-</td></tr>
+        <tr><td>Round trip</td><td class="n" id="trip">-</td></tr>
+        <tr><td>Connections opened</td><td class="n" id="connections">-</td></tr>
+      </table>
+    </div>
+  </div>
+</main>
+<video id="video" muted playsinline></video>
+<footer>Model: YOLOv8n (Ultralytics, AGPL-3.0), trained on COCO, run with ONNX Runtime.
+  Demo video: RG72, Wikimedia Commons, CC BY-SA 4.0.</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
